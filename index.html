@@ -101,6 +101,16 @@
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         // Firebase Configuration (Replace placeholders with your real keys)
+       <!-- Firebase Authentication Script (Popup Mode for Smooth Transition) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getAuth, 
+            GoogleAuthProvider, 
+            signInWithPopup 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // Real Firebase Configuration
         const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
@@ -114,24 +124,23 @@
         const auth = getAuth(app);
         const provider = new GoogleAuthProvider();
 
-        // 1. Listen for auth state change (Triggers instantly upon returning from Google)
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                // Store user session details
-                sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
-                sessionStorage.setItem("userEmail", user.email || "");
-                
-                // Force instant redirect to dashboard.html
-                window.location.href = "dashboard.html";
-            }
-        });
-
-        // 2. Trigger Google Sign-In redirect on icon click
         const googleBtn = document.getElementById("googleLogin");
         if (googleBtn) {
-            googleBtn.addEventListener("click", (e) => {
+            googleBtn.addEventListener("click", async (e) => {
                 e.preventDefault();
-                signInWithRedirect(auth, provider);
+                try {
+                    const result = await signInWithPopup(auth, provider);
+                    const user = result.user;
+                    
+                    // Store user details for dashboard
+                    sessionStorage.setItem("userDisplayName", user.displayName || "Student");
+                    sessionStorage.setItem("userEmail", user.email || "");
+                    
+                    // Direct smooth redirect to dashboard
+                    window.location.href = "dashboard.html";
+                } catch (error) {
+                    console.error("Google Login Error:", error);
+                }
             });
         }
     </script>
