@@ -61,15 +61,15 @@
 
     <!-- Firebase Authentication Script -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { 
-            getAuth, 
-            GoogleAuthProvider, 
-            signInWithRedirect, 
-            getRedirectResult 
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { 
+    getAuth, 
+    GoogleAuthProvider, 
+    signInWithRedirect, 
+    getRedirectResult 
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
   projectId: "spotlight-campus",
@@ -78,31 +78,36 @@
   appId: "1:430403382759:web:a6c330ab197ddaa372a142"
 };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const provider = new GoogleAuthProvider();
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
 
-        // Check redirect result on page load
-        getRedirectResult(auth)
-            .then((result) => {
-                if (result && result.user) {
-                    const user = result.user;
-                    sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
-                    sessionStorage.setItem("userEmail", user.email || "");
-                    window.location.replace("dashboard.html");
-                }
-            })
-            .catch((error) => {
-                console.error("Login Error:", error);
-            });
+  // MUST run immediately on page load to check if returning from Google login
+  getRedirectResult(auth)
+    .then((result) => {
+      if (result && result.user) {
+        const user = result.user;
+        
+        // Store logged in user details in sessionStorage
+        sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
+        sessionStorage.setItem("userEmail", user.email || "");
+        
+        // Jump to dashboard
+        window.location.replace("dashboard.html");
+      }
+    })
+    .catch((error) => {
+      console.error("Redirect Login Error:", error);
+    });
 
-        const googleBtn = document.getElementById("googleLogin");
-        if (googleBtn) {
-            googleBtn.addEventListener("click", (e) => {
-                e.preventDefault();
-                signInWithRedirect(auth, provider);
-            });
-        }
-    </script>
-</body>
+  // Google button click handler
+  const googleBtn = document.getElementById("googleLogin");
+  if (googleBtn) {
+    googleBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      signInWithRedirect(auth, provider);
+    });
+  }
+</script>
+</body>     
 </html>
