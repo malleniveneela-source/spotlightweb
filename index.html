@@ -53,8 +53,7 @@
                 <p class="liw">Or connect with</p>
 
                 <div class="icons">
-            
-<a href="#" id="googleLogin"><ion-icon name="logo-google"></ion-icon></a>
+                    <a href="#" id="googleLogin"><ion-icon name="logo-google"></ion-icon></a>
                     <a href="#"><ion-icon name="logo-github"></ion-icon></a>
                     <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
                     <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
@@ -90,52 +89,51 @@
 
     <!-- Ionicons Script for Social Icons -->
     <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
-  <!-- Firebase & Google Auth Script -->
-<<!-- Firebase Authentication Script -->
+
+    <!-- Firebase Authentication Script -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { 
             getAuth, 
             GoogleAuthProvider, 
             signInWithRedirect, 
-            getRedirectResult 
+            onAuthStateChanged 
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
+        // Firebase Configuration (Replace placeholders with your real keys)
         const firebaseConfig = {
-  apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
-  authDomain: "spotlight-campus.firebaseapp.com",
-  projectId: "spotlight-campus",
-  storageBucket: "spotlight-campus.firebasestorage.app",
-  messagingSenderId: "430403382759",
-  appId: "1:430403382759:web:a6c330ab197ddaa372a142"
-};
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "spotlight-campus.firebaseapp.com",
+            projectId: "spotlight-campus",
+            storageBucket: "spotlight-campus.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const provider = new GoogleAuthProvider();
 
-        // Check if returning from Google redirect on page load
-        getRedirectResult(auth)
-            .then((result) => {
-                if (result && result.user) {
-                    const user = result.user;
-                    sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
-                    sessionStorage.setItem("userEmail", user.email || "");
-                    window.location.replace("dashboard.html");
-                }
-            })
-            .catch((error) => {
-                console.error("Login Error:", error);
-            });
+        // 1. Listen for auth state change (Triggers instantly upon returning from Google)
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Store user session details
+                sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
+                sessionStorage.setItem("userEmail", user.email || "");
+                
+                // Force instant redirect to dashboard.html
+                window.location.href = "dashboard.html";
+            }
+        });
 
+        // 2. Trigger Google Sign-In redirect on icon click
         const googleBtn = document.getElementById("googleLogin");
         if (googleBtn) {
             googleBtn.addEventListener("click", (e) => {
                 e.preventDefault();
-                // THIS LINE PREVENTS POPUP BLOCKING
                 signInWithRedirect(auth, provider);
             });
         }
-</script>
+    </script>
 </body>
 </html>
