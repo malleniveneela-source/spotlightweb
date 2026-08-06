@@ -92,7 +92,6 @@
     <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
   <!-- Firebase & Google Auth Script -->
 <script type="module">
-  // 1. Import redirect functions from Firebase Auth
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { 
     getAuth, 
@@ -101,8 +100,7 @@
     getRedirectResult 
   } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-  // 2. Firebase Configuration (Ensure your real keys are placed here)
-  const firebaseConfig = {
+ const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
   projectId: "spotlight-campus",
@@ -111,31 +109,35 @@
   appId: "1:430403382759:web:a6c330ab197ddaa372a142"
 };
 
-  // 3. Initialize Firebase & Provider
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
 
-  // 4. Check for login results automatically after redirect
+  // Handle redirect result after signing in with Google
   getRedirectResult(auth)
     .then((result) => {
       if (result) {
         const user = result.user;
-        alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
-        console.log("Logged in user details:", user);
+        
+        // Save user info for the dashboard page
+        sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
+        sessionStorage.setItem("userEmail", user.email || "");
+        
+        // Redirect directly to personalized dashboard
+        window.location.href = "dashboard.html";
       }
     })
     .catch((error) => {
       console.error("Redirect Login Error:", error);
     });
 
-  // 5. Trigger redirect flow on Google button click
   const googleBtn = document.getElementById("googleLogin");
-
-  googleBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    signInWithRedirect(auth, provider);
-  });
+  if (googleBtn) {
+    googleBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      signInWithRedirect(auth, provider);
+    });
+  }
 </script>
 </script>
 </body>
