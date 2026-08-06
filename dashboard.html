@@ -1,170 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Spotlight | Dashboard</title>
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    body {
-      background-color: #121214;
-      color: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
-    .dashboard-container {
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    .welcome-header {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 25px 30px;
-      border-radius: 12px;
-      margin-bottom: 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .welcome-text h1 {
-      margin: 0 0 5px 0;
-      font-size: 2rem;
-    }
-    .welcome-text p {
-      color: #aaa;
-      margin: 0;
-    }
-    .username-badge {
-      color: #ff5722;
-      font-weight: bold;
-    }
-    .username-input-box {
-      display: flex;
-      gap: 8px;
-    }
-    .username-input-box input {
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid #444;
-      background: #222;
-      color: #fff;
-      outline: none;
-    }
-    .username-input-box button {
-      padding: 8px 14px;
-      background: #ff5722;
-      border: none;
-      color: #fff;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: #1e1e24;
-      border-radius: 10px;
-      padding: 20px;
-      border: 1px solid #333;
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .badge.technical { background: #007bff; color: #fff; }
-    .badge.cultural { background: #e91e63; color: #fff; }
-    .badge.recruitment { background: #28a745; color: #fff; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-  <div class="dashboard-container">
-    <!-- Personalized Header -->
-    <div class="welcome-header">
-      <div class="welcome-text">
-        <h1>Hi <span id="userName">Veneela</span>! 👋</h1>
-        <p>Username: <span id="userHandle" class="username-badge">@malleniveneela</span></p>
-      </div>
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Spotlight</div>
+        <nav>
+            <a href="#" class="active">DASHBOARD</a>
+            <a href="#">EVENTS</a>
+            <a href="#">CLUBS</a>
+            <a href="#">MY TICKETS</a>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search events...">
+            <button>Search</button>
+        </div>
+    </header>
 
-      <!-- Set Custom Username Box -->
-      <div class="username-input-box">
-        <input type="text" id="usernameInput" placeholder="Enter custom username..." />
-        <button id="saveUsernameBtn">Save</button>
-      </div>
-    </div>
+    <!-- Welcome Hero Section -->
+    <section class="hero" style="min-height: auto; padding-bottom: 20px;">
+        <div class="hero-content" style="max-width: 100%;">
+            <h1>Welcome back, <span id="userName">Veneela</span>! 👋</h1>
+            <p>Logged in as <strong id="userHandle" style="color: #ff5722;">@malleniveneela</strong></p>
+        </div>
+    </section>
 
-    <!-- Upcoming Highlights Section -->
-    <h2>Upcoming Highlights</h2>
-    <br/>
-    <div class="highlights-grid">
-      
-      <!-- Card 1 -->
-      <div class="card">
-        <span class="badge technical">Technical</span>
-        <h3>Annual Hackathon '26</h3>
-        <p>📅 Aug 20 | 📍 Main Auditorium</p>
-        <button style="margin-top: 10px; padding: 8px 16px; background: #ff5722; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Register Now</button>
-      </div>
+    <!-- Highlights Section -->
+    <section class="highlights">
+        <h2>Your Upcoming Campus Highlights</h2>
+        <div class="card-container">
+            <div class="card">
+                <span class="tag technical">TECHNICAL</span>
+                <h3>Annual Hackathon '26</h3>
+                <p>📅 Aug 20 | 📍 Main Auditorium</p>
+                <button class="btn-card">Registered ✓</button>
+            </div>
+            <div class="card">
+                <span class="tag cultural">CULTURAL</span>
+                <h3>Music & Arts Fest</h3>
+                <p>📅 Aug 28 | 📍 Open Air Theatre</p>
+                <button class="btn-card">View Details</button>
+            </div>
+            <div class="card">
+                <span class="tag recruitment">RECRUITMENT</span>
+                <h3>IETE & IEEE Drive</h3>
+                <p>📅 Sep 02 | 📍 Lab Block</p>
+                <button class="btn-card">Apply Now</button>
+            </div>
+        </div>
+    </section>
 
-      <!-- Card 2 -->
-      <div class="card">
-        <span class="badge cultural">Cultural</span>
-        <h3>Music & Arts Fest</h3>
-        <p>📅 Aug 28 | 📍 Open Air Theatre</p>
-        <button style="margin-top: 10px; padding: 8px 16px; background: #333; color: #fff; border: 1px solid #555; border-radius: 4px; cursor: pointer;">View Details</button>
-      </div>
+    <!-- Dynamic Session Loader Script -->
+    <script>
+        const storedName = sessionStorage.getItem("userDisplayName") || "Veneela";
+        const storedEmail = sessionStorage.getItem("userEmail") || "";
 
-      <!-- Card 3 -->
-      <div class="card">
-        <span class="badge recruitment">Recruitment</span>
-        <h3>IETE & IEEE Drive</h3>
-        <p>📅 Sep 02 | 📍 Lab Block</p>
-        <button style="margin-top: 10px; padding: 8px 16px; background: #28a745; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Apply Now</button>
-      </div>
+        document.getElementById("userName").textContent = storedName;
 
-    </div>
-  </div>
-
-  <script>
-    // Fetch details stored during sign-in
-    const storedName = sessionStorage.getItem("userDisplayName") || "Veneela";
-    const storedEmail = sessionStorage.getItem("userEmail") || "";
-    const savedCustomUsername = localStorage.getItem("customUsername");
-
-    document.getElementById("userName").textContent = storedName;
-
-    // Set initial handle (custom handle > email prefix > fallback)
-    if (savedCustomUsername) {
-      document.getElementById("userHandle").textContent = "@" + savedCustomUsername;
-    } else if (storedEmail) {
-      const emailPrefix = storedEmail.split("@")[0];
-      document.getElementById("userHandle").textContent = "@" + emailPrefix;
-    }
-
-    // Handle saving custom username
-    const saveBtn = document.getElementById("saveUsernameBtn");
-    const usernameInput = document.getElementById("usernameInput");
-
-    saveBtn.addEventListener("click", () => {
-      let val = usernameInput.value.trim().replace(/^@/, '');
-      if (val) {
-        localStorage.setItem("customUsername", val);
-        document.getElementById("userHandle").textContent = "@" + val;
-        usernameInput.value = "";
-      }
-    });
-  </script>
+        if (storedEmail) {
+            const handle = storedEmail.split("@")[0];
+            document.getElementById("userHandle").textContent = "@" + handle;
+        }
+    </script>
 </body>
 </html>
