@@ -100,7 +100,7 @@
     getRedirectResult 
   } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
- const firebaseConfig = {
+  const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
   projectId: "spotlight-campus",
@@ -113,24 +113,25 @@
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
 
-  // Handle redirect result after signing in with Google
+  // MUST run immediately on page load to check if returning from Google login
   getRedirectResult(auth)
     .then((result) => {
-      if (result) {
+      if (result && result.user) {
         const user = result.user;
         
-        // Save user info for the dashboard page
+        // Store logged in user details in sessionStorage
         sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
         sessionStorage.setItem("userEmail", user.email || "");
         
-        // Redirect directly to personalized dashboard
-        window.location.href = "dashboard.html";
+        // Jump to dashboard
+        window.location.replace("dashboard.html");
       }
     })
     .catch((error) => {
       console.error("Redirect Login Error:", error);
     });
 
+  // Google button click handler
   const googleBtn = document.getElementById("googleLogin");
   if (googleBtn) {
     googleBtn.addEventListener("click", (e) => {
