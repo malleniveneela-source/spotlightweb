@@ -91,13 +91,17 @@
     <!-- Ionicons Script for Social Icons -->
     <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
   <!-- Firebase & Google Auth Script -->
-<script type="module">
-  // 1. Import Firebase core and Auth modules from CDN
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+<<!-- Firebase Authentication Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getAuth, 
+            GoogleAuthProvider, 
+            signInWithRedirect, 
+            getRedirectResult 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-  // 2. Your web app's Firebase configuration keys
-  const firebaseConfig = {
+        const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
   projectId: "spotlight-campus",
@@ -106,57 +110,32 @@
   appId: "1:430403382759:web:a6c330ab197ddaa372a142"
 };
 
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
 
-  // 3. Initialize Firebase App
-  const app = initializeApp(firebaseConfig);
+        // Check if returning from Google redirect on page load
+        getRedirectResult(auth)
+            .then((result) => {
+                if (result && result.user) {
+                    const user = result.user;
+                    sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
+                    sessionStorage.setItem("userEmail", user.email || "");
+                    window.location.replace("dashboard.html");
+                }
+            })
+            .catch((error) => {
+                console.error("Login Error:", error);
+            });
 
-  // 4. Initialize Auth and Google Provider
-  const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
-
-  // Connect Google login event to the Google icon with fast feedback
-  const googleBtn = document.getElementById("googleLogin");
-
-  googleBtn.addEventListener("click", async (e) => {
-    e.preventDefault();
-    
-    // 1. Show immediate feedback so the user knows it's working
-    googleBtn.style.opacity = "0.5";
-    googleBtn.style.pointerEvents = "none"; 
-
-    try {
-      // 2. Trigger Google Popup
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-      
-      // 3. Welcome the user
-      alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
-      console.log("Logged in user details:", user);
-    } catch (error) {
-      // Handle user closing popup or errors cleanly
-      if (error.code !== "auth/popup-closed-by-user") {
-        console.error("Login error:", error);
-        alert("Login failed. Please try again.");
-      }
-    } finally {
-      // 4. Restore icon button state
-      googleBtn.style.opacity = "1";
-      googleBtn.style.pointerEvents = "auto";
-    }
-  }); // Prevents default link navigation
-
-    // Open Google Login Popup
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        const user = result.user; // Get logged in user details
-        alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
-        console.log("User Info:", user);
-      })
-      .catch((error) => {
-        console.error("Login Error:", error);
-        alert("Login failed. Check console for details.");
-      });
-  
+        const googleBtn = document.getElementById("googleLogin");
+        if (googleBtn) {
+            googleBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                // THIS LINE PREVENTS POPUP BLOCKING
+                signInWithRedirect(auth, provider);
+            });
+        }
 </script>
 </body>
 </html>
