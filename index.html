@@ -143,20 +143,8 @@
       googleBtn.style.opacity = "1";
       googleBtn.style.pointerEvents = "auto";
     }
-  }); // Prevents default link navigation
-
-    // Open Google Login Popup
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        const user = result.user; // Get logged in user details
-        alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
-        console.log("User Info:", user);
-      })
-      .catch((error) => {
-        console.error("Login Error:", error);
-        alert("Login failed. Check console for details.");
-      });
-  });
+  }); 
+        
 </script>
 </body>
 </html>
