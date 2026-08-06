@@ -5,71 +5,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spotlight | Campus Life</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
     <!-- Header Navigation -->
-    <header class="navbar">
+    <header>
         <div class="logo">Spotlight</div>
-        <nav class="nav-links">
-            <a href="#" class="active">HOME</a>
+        <nav>
+            <a href="#">HOME</a>
             <a href="#">EVENTS</a>
             <a href="#">CLUBS</a>
             <a href="#">ABOUT</a>
             <a href="#">CONTACT</a>
         </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search events...">
+            <button>Search</button>
+        </div>
     </header>
 
-    <!-- Main Hero Container -->
-    <main class="hero-container">
-        
-        <!-- Left Hero Text -->
-        <div class="hero-text">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
             <h1>Shine the Spotlight on Campus Life.</h1>
             <p>Discover upcoming hackathons, tech fests, club recruitments, and cultural nights all in one single dashboard. Stay updated, connect, and participate easily!</p>
-            <button class="btn-primary">EXPLORE EVENTS</button>
+            <button class="btn-explore">EXPLORE EVENTS</button>
         </div>
 
-        <!-- Right Login Card -->
-        <div class="login-card">
+        <div class="login-box">
             <h3>Student Portal</h3>
             <form>
-                <div class="input-group">
-                    <input type="email" placeholder="Enter College Email" required>
-                </div>
-                <div class="input-group">
-                    <input type="password" placeholder="Enter Password" required>
-                </div>
+                <input type="email" placeholder="Enter College Email" required>
+                <input type="password" placeholder="Enter Password" required>
                 <button type="submit" class="btn-login">Login</button>
             </form>
-            
-            <div class="card-footer">
-                <p>New to campus? <a href="#">Register Here</a></p>
-                <p class="social-text">Or connect with</p>
-                <div class="social-icons">
-                    <a href="#" id="googleLogin" title="Google"><i class="fab fa-google"></i></a>
-                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
+            <p class="register">New to campus? <a href="#">Register Here</a></p>
+            <p class="connect">Or connect with</p>
+            <div class="social-icons">
+                <a href="#" id="googleLogin"><i class="fab fa-google"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
+    </section>
 
-    </main>
+    <!-- Upcoming Highlights Section -->
+    <section class="highlights">
+        <h2>Upcoming Highlights</h2>
+        <div class="card-container">
+            <div class="card">
+                <span class="tag technical">TECHNICAL</span>
+                <h3>Annual Hackathon '26</h3>
+                <p>📅 Aug 20 | 📍 Main Auditorium</p>
+                <button class="btn-card">Register</button>
+            </div>
+            <div class="card">
+                <span class="tag cultural">CULTURAL</span>
+                <h3>Music & Arts Fest</h3>
+                <p>📅 Aug 28 | 📍 Open Air Theatre</p>
+                <button class="btn-card">Details</button>
+            </div>
+            <div class="card">
+                <span class="tag recruitment">RECRUITMENT</span>
+                <h3>IETE & IEEE Drive</h3>
+                <p>📅 Sep 02 | 📍 Lab Block</p>
+                <button class="btn-card">Apply Now</button>
+            </div>
+        </div>
+    </section>
 
     <!-- Firebase Authentication Script -->
     <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { 
-    getAuth, 
-    GoogleAuthProvider, 
-    signInWithRedirect, 
-    getRedirectResult 
-  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getAuth, 
+            GoogleAuthProvider, 
+            signInWithRedirect, 
+            getRedirectResult 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-const firebaseConfig = {
+        const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
   projectId: "spotlight-campus",
@@ -78,36 +95,31 @@ const firebaseConfig = {
   appId: "1:430403382759:web:a6c330ab197ddaa372a142"
 };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
 
-  // MUST run immediately on page load to check if returning from Google login
-  getRedirectResult(auth)
-    .then((result) => {
-      if (result && result.user) {
-        const user = result.user;
-        
-        // Store logged in user details in sessionStorage
-        sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
-        sessionStorage.setItem("userEmail", user.email || "");
-        
-        // Jump to dashboard
-        window.location.replace("dashboard.html");
-      }
-    })
-    .catch((error) => {
-      console.error("Redirect Login Error:", error);
-    });
+        // Check redirect result on page load
+        getRedirectResult(auth)
+            .then((result) => {
+                if (result && result.user) {
+                    const user = result.user;
+                    sessionStorage.setItem("userDisplayName", user.displayName || "Veneela");
+                    sessionStorage.setItem("userEmail", user.email || "");
+                    window.location.replace("dashboard.html");
+                }
+            })
+            .catch((error) => {
+                console.error("Login Error:", error);
+            });
 
-  // Google button click handler
-  const googleBtn = document.getElementById("googleLogin");
-  if (googleBtn) {
-    googleBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      signInWithRedirect(auth, provider);
-    });
-  }
-</script>
-</body>     
+        const googleBtn = document.getElementById("googleLogin");
+        if (googleBtn) {
+            googleBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                signInWithRedirect(auth, provider);
+            });
+        }
+    </script>
+</body>
 </html>
