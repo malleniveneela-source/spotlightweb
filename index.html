@@ -92,11 +92,16 @@
     <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
   <!-- Firebase & Google Auth Script -->
 <script type="module">
-  // 1. Import Firebase core and Auth modules from CDN
+  // 1. Import redirect functions from Firebase Auth
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { 
+    getAuth, 
+    GoogleAuthProvider, 
+    signInWithRedirect, 
+    getRedirectResult 
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-  // 2. Your web app's Firebase configuration keys
+  // 2. Firebase Configuration (Ensure your real keys are placed here)
   const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
@@ -106,45 +111,32 @@
   appId: "1:430403382759:web:a6c330ab197ddaa372a142"
 };
 
-
-  // 3. Initialize Firebase App
+  // 3. Initialize Firebase & Provider
   const app = initializeApp(firebaseConfig);
-
-  // 4. Initialize Auth and Google Provider
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
 
-  // Connect Google login event to the Google icon with fast feedback
+  // 4. Check for login results automatically after redirect
+  getRedirectResult(auth)
+    .then((result) => {
+      if (result) {
+        const user = result.user;
+        alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
+        console.log("Logged in user details:", user);
+      }
+    })
+    .catch((error) => {
+      console.error("Redirect Login Error:", error);
+    });
+
+  // 5. Trigger redirect flow on Google button click
   const googleBtn = document.getElementById("googleLogin");
 
-  googleBtn.addEventListener("click", async (e) => {
+  googleBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    
-    // 1. Show immediate feedback so the user knows it's working
-    googleBtn.style.opacity = "0.5";
-    googleBtn.style.pointerEvents = "none"; 
-
-    try {
-      // 2. Trigger Google Popup
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-      
-      // 3. Welcome the user
-      alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
-      console.log("Logged in user details:", user);
-    } catch (error) {
-      // Handle user closing popup or errors cleanly
-      if (error.code !== "auth/popup-closed-by-user") {
-        console.error("Login error:", error);
-        alert("Login failed. Please try again.");
-      }
-    } finally {
-      // 4. Restore icon button state
-      googleBtn.style.opacity = "1";
-      googleBtn.style.pointerEvents = "auto";
-    }
-  }); 
-        
+    signInWithRedirect(auth, provider);
+  });
+</script>
 </script>
 </body>
 </html>
