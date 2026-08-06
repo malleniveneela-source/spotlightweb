@@ -114,12 +114,36 @@
   const auth = getAuth(app);
   const provider = new GoogleAuthProvider();
 
-  // 5. Select the Google icon button by its ID
+  // Connect Google login event to the Google icon with fast feedback
   const googleBtn = document.getElementById("googleLogin");
 
-  // 6. Listen for click event to trigger Google Sign-In popup
-  googleBtn.addEventListener("click", (e) => {
-    e.preventDefault(); // Prevents default link navigation
+  googleBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    
+    // 1. Show immediate feedback so the user knows it's working
+    googleBtn.style.opacity = "0.5";
+    googleBtn.style.pointerEvents = "none"; 
+
+    try {
+      // 2. Trigger Google Popup
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      
+      // 3. Welcome the user
+      alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
+      console.log("Logged in user details:", user);
+    } catch (error) {
+      // Handle user closing popup or errors cleanly
+      if (error.code !== "auth/popup-closed-by-user") {
+        console.error("Login error:", error);
+        alert("Login failed. Please try again.");
+      }
+    } finally {
+      // 4. Restore icon button state
+      googleBtn.style.opacity = "1";
+      googleBtn.style.pointerEvents = "auto";
+    }
+  }); // Prevents default link navigation
 
     // Open Google Login Popup
     signInWithPopup(auth, provider)
