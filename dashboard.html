@@ -3,61 +3,453 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotlight | Student Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Spotlight | Student Portal Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Full page background with 1.jpg and dark overlay */
+        body {
+            background: linear-gradient(rgba(15, 15, 20, 0.88), rgba(15, 15, 20, 0.92)), 
+                        url('1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Top Navigation Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: rgba(20, 20, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ff5722;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #b0b0ba;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #ffffff;
+        }
+
+        /* Right-aligned Search Bar */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 4px 6px 4px 16px;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 0.88rem;
+            width: 180px;
+        }
+
+        .search-bar input::placeholder {
+            color: #888894;
+        }
+
+        .search-bar button {
+            background: #ff5722;
+            border: none;
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-bar button:hover {
+            background: #e04818;
+        }
+
+        /* Container Layout */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: rgba(30, 30, 38, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 32px 36px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-card h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .welcome-card p {
+            color: #a0a0ab;
+            font-size: 1rem;
+        }
+
+        .welcome-card strong {
+            color: #ff5722;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: #ff5722;
+            border-radius: 2px;
+        }
+
+        /* Responsive 3-Column Grid for 10 Clubs */
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1000px) {
+            .clubs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .clubs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glassmorphism Club Card */
+        .club-card {
+            background: rgba(30, 30, 38, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .club-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 87, 34, 0.6);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .club-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        /* Color Variants for Categories */
+        .badge-tech { background: rgba(0, 123, 255, 0.2); color: #4da3ff; border: 1px solid rgba(0, 123, 255, 0.4); }
+        .badge-sports { background: rgba(255, 193, 7, 0.2); color: #ffca28; border: 1px solid rgba(255, 193, 7, 0.4); }
+        .badge-music { background: rgba(156, 39, 176, 0.2); color: #ce93d8; border: 1px solid rgba(156, 39, 176, 0.4); }
+        .badge-arts { background: rgba(233, 30, 99, 0.2); color: #f48fb1; border: 1px solid rgba(233, 30, 99, 0.4); }
+        .badge-literary { background: rgba(0, 188, 212, 0.2); color: #80deea; border: 1px solid rgba(0, 188, 212, 0.4); }
+        .badge-media { background: rgba(255, 87, 34, 0.2); color: #ff8a65; border: 1px solid rgba(255, 87, 34, 0.4); }
+        .badge-drama { background: rgba(103, 58, 183, 0.2); color: #b39ddb; border: 1px solid rgba(103, 58, 183, 0.4); }
+        .badge-social { background: rgba(76, 175, 80, 0.2); color: #81c784; border: 1px solid rgba(76, 175, 80, 0.4); }
+        .badge-ecell { background: rgba(255, 152, 0, 0.2); color: #ffb74d; border: 1px solid rgba(255, 152, 0, 0.4); }
+        .badge-eco { background: rgba(0, 150, 136, 0.2); color: #80cbd2; border: 1px solid rgba(0, 150, 136, 0.4); }
+
+        .club-card h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .club-description {
+            color: #a0a0ab;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .recent-event {
+            background: rgba(18, 18, 22, 0.7);
+            border-left: 3px solid #ff5722;
+            padding: 12px 14px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 22px;
+        }
+
+        .recent-event small {
+            color: #ff5722;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .recent-event p {
+            font-size: 0.85rem;
+            color: #e0e0e8;
+            line-height: 1.4;
+        }
+
+        .btn-register {
+            width: 100%;
+            background: #ff5722;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-register:hover {
+            background: #e04818;
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
+    <!-- Top Header Navigation -->
     <header>
         <div class="logo">Spotlight</div>
+        
         <nav>
             <a href="#" class="active">DASHBOARD</a>
-            <a href="#">EVENTS</a>
             <a href="#">CLUBS</a>
-            <a href="#">MY TICKETS</a>
+            <a href="#">EVENTS</a>
+            <a href="#">MY REGISTRATIONS</a>
         </nav>
+
         <div class="search-bar">
-            <input type="text" placeholder="Search events...">
+            <input type="text" placeholder="Search clubs or events...">
             <button>Search</button>
         </div>
     </header>
 
-    <!-- Welcome Hero Section -->
-    <section class="hero" style="min-height: auto; padding-bottom: 20px;">
-        <div class="hero-content" style="max-width: 100%;">
+    <!-- Main Dashboard Body -->
+    <div class="dashboard-container">
+        
+        <!-- Welcome Banner Card -->
+        <div class="welcome-card">
             <h1>Welcome back, <span id="userName">Veneela</span>! 👋</h1>
-            <p>Logged in as <strong id="userHandle" style="color: #ff5722;">@malleniveneela</strong></p>
+            <p>Logged in as <strong id="userHandle">@malleniveneela</strong></p>
         </div>
-    </section>
 
-    <!-- Highlights Section -->
-    <section class="highlights">
-        <h2>Your Upcoming Campus Highlights</h2>
-        <div class="card-container">
-            <div class="card">
-                <span class="tag technical">TECHNICAL</span>
-                <h3>Annual Hackathon '26</h3>
-                <p>📅 Aug 20 | 📍 Main Auditorium</p>
-                <button class="btn-card">Registered ✓</button>
+        <!-- 10 Clubs Grid -->
+        <h2 class="section-title">Explore Campus Clubs & Recent Fests</h2>
+        
+        <div class="clubs-grid">
+            
+            <!-- 1. Technical Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-tech">Technical Domain</span>
+                    <h3>IETE Student Forum</h3>
+                    <p class="club-description">Fostering innovation in electronics, communication, software development, and robotics.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>TUTURNO '26: Echo & Errors</strong><br>Campus-wide Communication & Technical Challenge</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for IETE</button>
             </div>
-            <div class="card">
-                <span class="tag cultural">CULTURAL</span>
-                <h3>Music & Arts Fest</h3>
-                <p>📅 Aug 28 | 📍 Open Air Theatre</p>
-                <button class="btn-card">View Details</button>
+
+            <!-- 2. Sports Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-sports">Athletics & Sports</span>
+                    <h3>Titanium Sports Club</h3>
+                    <p class="club-description">Promoting physical fitness, inter-college sports meets, indoor games, and martial arts training.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Campus Athletics League '26</strong><br>3-Day Tournament across Badminton, Cricket & Boxing</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Sports Club</button>
             </div>
-            <div class="card">
-                <span class="tag recruitment">RECRUITMENT</span>
-                <h3>IETE & IEEE Drive</h3>
-                <p>📅 Sep 02 | 📍 Lab Block</p>
-                <button class="btn-card">Apply Now</button>
+
+            <!-- 3. Music Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-music">Music & Band</span>
+                    <h3>Harmony Music Society</h3>
+                    <p class="club-description">A creative hub for instrumentalists, vocalists, classical music enthusiasts, and campus bands.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Unplugged Acoustic Night</strong><br>Live Campus Jam Session & Battle of the Bands</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Harmony</button>
             </div>
+
+            <!-- 4. Arts Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-arts">Fine Arts & Design</span>
+                    <h3>Canvas & Crafts Guild</h3>
+                    <p class="club-description">Encouraging visual arts, digital illustration, painting, UI design, and installation crafts.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Vivid Spectrum Expo</strong><br>Live Graffiti, Sketching & Digital Design Contest</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Arts Guild</button>
+            </div>
+
+            <!-- 5. Literary Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-literary">Literary & Oratory</span>
+                    <h3>The Quill & Debate Society</h3>
+                    <p class="club-description">Enhancing public speaking, debate, creative writing, poetry slams, and MUN simulations.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Campus Debate Championship</strong><br>Parliamentary Debate & Creative Writing Battle</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Literary Society</button>
+            </div>
+
+            <!-- 6. Photography & Media Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-media">Photography & Media</span>
+                    <h3>Aperture Media House</h3>
+                    <p class="club-description">Capturing campus moments through filmmaking, photography, video editing, and press coverage.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Framed: 48-Hour Film Fest</strong><br>Short Film Competition & Photography Showcase</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Aperture</button>
+            </div>
+
+            <!-- 7. Dramatics Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-drama">Dramatics & Theatre</span>
+                    <h3>Theatrical Expressions</h3>
+                    <p class="club-description">Bringing stories to life through street plays (Nukkad Natak), stage dramas, and mime acts.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Rangmanch Annual Play</strong><br>Street Play Drive on Contemporary Youth Issues</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Dramatics</button>
+            </div>
+
+            <!-- 8. Social Service Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-social">Social Service & NSS</span>
+                    <h3>Youth Social Outreach</h3>
+                    <p class="club-description">Driving student-led community initiatives, educational drives, and social welfare programs.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Community Research Drive</strong><br>Inclusive Education & Digital Literacy Campaign</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Social Outreach</button>
+            </div>
+
+            <!-- 9. Entrepreneurship Cell -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-ecell">Entrepreneurship</span>
+                    <h3>E-Cell (Incubation Wing)</h3>
+                    <p class="club-description">Nurturing startup ideas, hackathons, business plan pitching, and founder mentorship.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Campus Tank 2026</strong><br>Startup Pitch Competition with Industry Angel Investors</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for E-Cell</button>
+            </div>
+
+            <!-- 10. Environmental Club -->
+            <div class="club-card">
+                <div>
+                    <span class="club-badge badge-eco">Environment & Sustainability</span>
+                    <h3>Eco-Warriors Green Club</h3>
+                    <p class="club-description">Championing campus sustainability, clean energy projects, and e-waste management.</p>
+                    <div class="recent-event">
+                        <small>Recently Conducted</small>
+                        <p><strong>Clean Tech & Plantation Drive</strong><br>Solar Energy Awareness & Campus Greening Initiative</p>
+                    </div>
+                </div>
+                <button class="btn-register">Register for Eco-Warriors</button>
+            </div>
+
         </div>
-    </section>
+    </div>
 
-    <!-- Dynamic Session Loader Script -->
+    <!-- Dynamic Session Reader Script -->
     <script>
         const storedName = sessionStorage.getItem("userDisplayName") || "Veneela";
         const storedEmail = sessionStorage.getItem("userEmail") || "";
