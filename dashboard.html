@@ -479,60 +479,61 @@
     </div>
 
     <!-- Firebase Auth FOR DASHBOARD & LOGOUT ONLY -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { 
-            getAuth, 
-            signOut, 
-            onAuthStateChanged 
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    <!-- Firebase Auth Script FOR DASHBOARD & LOGOUT -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+        getAuth, 
+        signOut, 
+        onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        // Replace placeholders below with your real Firebase keys
-        const firebaseConfig = {
-            apiKey: "YOUR_FIREBASE_API_KEY",
-            authDomain: "spotlight-campus.firebaseapp.com",
-            projectId: "spotlight-campus",
-            storageBucket: "spotlight-campus.appspot.com",
-            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
+    // REAL Firebase Config
+    const firebaseConfig = {
+  apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
+  authDomain: "spotlight-campus.firebaseapp.com",
+  projectId: "spotlight-campus",
+  storageBucket: "spotlight-campus.firebasestorage.app",
+  messagingSenderId: "430403382759",
+  appId: "1:430403382759:web:a6c330ab197ddaa372a142"
+};
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-        // Guard route: Wait for Firebase Auth state to finish loading asynchronously
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                // Keep user on dashboard & render name
-                const storedName = user.displayName || sessionStorage.getItem("userDisplayName") || "Student";
-                const storedEmail = user.email || sessionStorage.getItem("userEmail") || "";
+    // Guard route: Only check user status once Firebase Auth resolves
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            // User is authenticated! Render user details
+            const storedName = user.displayName || sessionStorage.getItem("userDisplayName") || "Student";
+            const storedEmail = user.email || sessionStorage.getItem("userEmail") || "";
 
-                const userNameEl = document.getElementById("userName");
-                const userHandleEl = document.getElementById("userHandle");
+            const userNameEl = document.getElementById("userName");
+            const userHandleEl = document.getElementById("userHandle");
 
-                if (userNameEl) userNameEl.textContent = storedName;
-                if (userHandleEl && storedEmail) {
-                    userHandleEl.textContent = "@" + storedEmail.split("@")[0];
-                }
-            } else {
-                // Definitely signed out: send to login
-                sessionStorage.clear();
-                window.location.replace("index.html");
+            if (userNameEl) userNameEl.textContent = storedName;
+            if (userHandleEl && storedEmail) {
+                userHandleEl.textContent = "@" + storedEmail.split("@")[0];
             }
-        });
-
-        // Logout Action Handler
-        const logoutBtn = document.getElementById("logoutBtn");
-        if (logoutBtn) {
-            logoutBtn.addEventListener("click", () => {
-                signOut(auth).then(() => {
-                    sessionStorage.clear();
-                    window.location.replace("index.html");
-                }).catch((err) => {
-                    console.error("Logout Error:", err);
-                });
-            });
+        } else {
+            // No user found after Auth resolved -> Send to login
+            sessionStorage.clear();
+            window.location.href = "index.html";
         }
-    </script>
+    });
+
+    // Logout Button Handler
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+            signOut(auth).then(() => {
+                sessionStorage.clear();
+                window.location.href = "index.html";
+            }).catch((err) => {
+                console.error("Logout Error:", err);
+            });
+        });
+    }
+</script>
 </body>
 </html>

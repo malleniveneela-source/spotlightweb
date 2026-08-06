@@ -91,16 +91,18 @@
     <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
 
     <!-- Firebase Auth Script FOR LOGIN ONLY -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { 
-            getAuth, 
-            GoogleAuthProvider, 
-            signInWithPopup 
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    <!-- Firebase Auth Script FOR LOGIN -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+        getAuth, 
+        GoogleAuthProvider, 
+        signInWithPopup,
+        onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        // Replace placeholders below with your real Firebase keys
-        const firebaseConfig = {
+    // REAL Firebase Config
+    const firebaseConfig = {
   apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
   authDomain: "spotlight-campus.firebaseapp.com",
   projectId: "spotlight-campus",
@@ -109,27 +111,33 @@
   appId: "1:430403382759:web:a6c330ab197ddaa372a142"
 };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const provider = new GoogleAuthProvider();
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
 
-        const googleBtn = document.getElementById("googleLogin");
-        if (googleBtn) {
-            googleBtn.addEventListener("click", async (e) => {
-                e.preventDefault();
-                try {
-                    const result = await signInWithPopup(auth, provider);
-                    const user = result.user;
-                    
-                    sessionStorage.setItem("userDisplayName", user.displayName || "Student");
-                    sessionStorage.setItem("userEmail", user.email || "");
-                    
-                    window.location.href = "dashboard.html";
-                } catch (error) {
-                    console.error("Google Login Error:", error);
-                }
-            });
+    // 1. Wait until Firebase FULLY completes session storage BEFORE redirecting
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            sessionStorage.setItem("userDisplayName", user.displayName || "Student");
+            sessionStorage.setItem("userEmail", user.email || "");
+            window.location.href = "dashboard.html";
         }
-    </script>
+    });
+
+    // 2. Trigger Google Popup
+    const googleBtn = document.getElementById("googleLogin");
+    if (googleBtn) {
+        googleBtn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await signInWithPopup(auth, provider);
+                // onAuthStateChanged above will automatically catch the login and redirect cleanly!
+            } catch (error) {
+                console.error("Google Login Error:", error);
+                alert("Login Error: " + error.message);
+            }
+        });
+    }
+</script>
 </body>
 </html>
