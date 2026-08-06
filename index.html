@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight | Campus Event Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main">
+        <!-- Navigation Bar -->
+        <div class="navbar">
+            <div class="icon">
+                <h2 class="logo">Spot<span>light</span></h2>
+            </div>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="#">HOME</a></li>
+                    <li><a href="#">EVENTS</a></li>
+                    <li><a href="#">CLUBS</a></li>
+                    <li><a href="#">ABOUT</a></li>
+                    <li><a href="#">CONTACT</a></li>
+                </ul>
+            </div>
+
+            <div class="search">
+                <input class="srch" type="search" placeholder="Search events...">
+                <a href="#"><button class="btn">Search</button></a>
+            </div>
+        </div> 
+
+        <!-- Main Hero Section -->
+        <div class="content">
+            <h1>Shine the <br><span>Spotlight</span> <br>on Campus Life.</h1>
+            <p class="par">
+                Discover upcoming hackathons, tech fests, club recruitments, and cultural nights <br>
+                all in one single dashboard. Stay updated, connect, and participate easily!
+            </p>
+
+            <button class="cn"><a href="#events">EXPLORE EVENTS</a></button>
+
+            <!-- Login / Quick Portal Card -->
+            <div class="form">
+                <h2>Student Portal</h2>
+                <input type="email" name="email" placeholder="Enter College Email">
+                <input type="password" name="password" placeholder="Enter Password">
+                <button class="btnn"><a href="#">Login</a></button>
+
+                <p class="link">New to campus?<br>
+                <a href="#">Register here</a></p>
+                <p class="liw">Or connect with</p>
+
+                <div class="icons">
+            
+<a href="#" id="googleLogin"><ion-icon name="logo-google"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-github"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Events Highlights Section -->
+        <div class="events-section" id="events">
+            <h2 class="section-title">Upcoming Highlights</h2>
+            <div class="event-cards">
+                <div class="card">
+                    <span class="tag tech">Technical</span>
+                    <h3>Annual Hackathon '26</h3>
+                    <p>📅 Aug 20 | 📍 Main Auditorium</p>
+                    <button class="card-btn">Register</button>
+                </div>
+                <div class="card">
+                    <span class="tag cultural">Cultural</span>
+                    <h3>Music & Arts Fest</h3>
+                    <p>📅 Aug 28 | 📍 Open Air Theatre</p>
+                    <button class="card-btn">Details</button>
+                </div>
+                <div class="card">
+                    <span class="tag club">Recruitment</span>
+                    <h3>IETE & IEEE Drive</h3>
+                    <p>📅 Sep 02 | 📍 Lab Block</p>
+                    <button class="card-btn">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ionicons Script for Social Icons -->
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js"></script>
+  <!-- Firebase & Google Auth Script -->
+<script type="module">
+  // 1. Import Firebase core and Auth modules from CDN
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  // 2. Your web app's Firebase configuration keys
+  const firebaseConfig = {
+  apiKey: "AIzaSyAAY69m5wIODVHFwKWj_pwl8La_9SsZHUw",
+  authDomain: "spotlight-campus.firebaseapp.com",
+  projectId: "spotlight-campus",
+  storageBucket: "spotlight-campus.firebasestorage.app",
+  messagingSenderId: "430403382759",
+  appId: "1:430403382759:web:a6c330ab197ddaa372a142"
+};
+
+
+  // 3. Initialize Firebase App
+  const app = initializeApp(firebaseConfig);
+
+  // 4. Initialize Auth and Google Provider
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  // 5. Select the Google icon button by its ID
+  const googleBtn = document.getElementById("googleLogin");
+
+  // 6. Listen for click event to trigger Google Sign-In popup
+  googleBtn.addEventListener("click", (e) => {
+    e.preventDefault(); // Prevents default link navigation
+
+    // Open Google Login Popup
+    signInWithPopup(auth, provider)
+      .then((result) => {
+        const user = result.user; // Get logged in user details
+        alert(`Welcome to Spotlight, ${user.displayName}! 🎉`);
+        console.log("User Info:", user);
+      })
+      .catch((error) => {
+        console.error("Login Error:", error);
+        alert("Login failed. Check console for details.");
+      });
+  });
+</script>
+</body>
+</html>
